@@ -1,4 +1,4 @@
-// INSCULPE — homepage : la demande qui traverse les couches, puis la vue parc.
+// INSCULPE — homepage : la demande qui traverse les couches, puis le rail des cartes.
 
 const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pause = (ms) => new Promise((r) => setTimeout(r, calme ? 0 : ms));
@@ -76,9 +76,10 @@ const pause = (ms) => new Promise((r) => setTimeout(r, calme ? 0 : ms));
     stage.querySelectorAll('.is-on').forEach((e) => { e.classList.remove('is-on'); e.classList.add('is-seen'); });
     plate.classList.add('is-on');
     label.classList.add('is-on');
-    label.querySelector('span').textContent = sc.detail[couche];
+    const detail = sc.detail[couche].replace(/ (€|h\b|m²|:)/g, '\u00a0$1');   // pas d'unité orpheline en fin de ligne
+    label.querySelector('span').textContent = detail;
     readout.querySelector('b').textContent = label.querySelector('b').textContent;
-    readout.querySelector('span').textContent = sc.detail[couche];
+    readout.querySelector('span').textContent = detail;
 
     const sel = {
       lieux: `[data-room="${sc.cible.room}"]`,
@@ -152,130 +153,27 @@ const pause = (ms) => new Promise((r) => setTimeout(r, calme ? 0 : ms));
       stage.classList.remove('is-pre');
       await pause(1150);
       stage.classList.add('is-ready');
-      jouer('maison');
+      if (tour === 0) jouer('maison');   // un clic pendant l'assemblage garde la main
     }));
   }
 })();
 
-// ── 2. Du bien au parc ────────────────────────────────────────
+// ── 2. Le rail des six couches ────────────────────────────────
 (function () {
-  const stage = document.getElementById('parcStage');
-  if (!stage) return;
-  const resume = document.getElementById('parcResume');
-  const pour = document.getElementById('parcPour');
-  const lien = document.getElementById('parcLien');
-  const batiment = stage.querySelector('.batiment');
-  const segs = [...document.querySelectorAll('.parc-switch .seg')];
-
-  const LOTS = [
-    ['Maison, Paris 16ᵉ', 'cours'], ['Studio, Paris 9ᵉ', 'cours'], ['T2, Lyon 3ᵉ', 'accord'], ['T3, Bordeaux', ''],
-    ['Studio, Lille', ''], ['T2, Paris 11ᵉ', ''], ['T4, Nantes', 'cours'], ['Studio, Paris 18ᵉ', ''],
-    ['T2, Marseille 6ᵉ', ''], ['T3, Paris 15ᵉ', ''], ['Studio, Rennes', ''], ['T2, Toulouse', ''],
-  ];
-  const ETATS = { cours: 'Demande en cours', accord: 'Accord attendu', '': 'Rien à signaler' };
-  const IMMEUBLE_ETATS = ['', '', '', 'cours', '', '', '', '', '', 'accord', '', ''];
-
-  const VUES = {
-    un: {
-      resume: 'Maison, Paris 16ᵉ. Une demande en cours, rien n\'attend votre accord.',
-      pour: 'Pour celles et ceux qui veulent un seul contact pour toute la maison.',
-      lien: ['Voir l\'offre Ma maison', 'proprietaire-occupant.html'],
-    },
-    douze: {
-      resume: 'Douze lots. Trois demandes en cours, un devis attend votre accord.',
-      pour: 'Pour les propriétaires qui gèrent leurs biens en direct.',
-      lien: ['Voir l\'offre Propriétaires', 'proprietaires-bailleurs.html'],
-    },
-    immeuble: {
-      resume: 'Immeuble Voltaire, douze lots. Une intervention en cours, un devis attend le syndic.',
-      pour: 'Pour les agences, syndics et administrateurs de biens.',
-      lien: ['Voir l\'offre pro', 'pros.html'],
-    },
+  const rail = document.getElementById('rail');
+  const prev = document.getElementById('railPrev');
+  const next = document.getElementById('railNext');
+  if (!rail || !prev || !next) return;
+  const pas = () => rail.querySelector('.carte').getBoundingClientRect().width + 18;
+  const etat = () => {
+    prev.disabled = rail.scrollLeft <= 4;
+    next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 4;
   };
-
-  const tuiles = LOTS.map(([nom, etat]) => {
-    const el = document.createElement('div');
-    el.className = 'bien';
-    el.dataset.etat = etat;
-    el.innerHTML = '<span class="bien-nom"></span><span class="bien-couches"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="bien-etat"></span>';
-    el.querySelector('.bien-nom').textContent = nom;
-    el.querySelector('.bien-etat').textContent = ETATS[etat];
-    stage.appendChild(el);
-    return el;
-  });
-
-  let vue = 'un';
-
-  function poser(el, x, y, w, h) {
-    el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
-    el.style.width = Math.round(w) + 'px';
-    el.style.height = Math.round(h) + 'px';
-  }
-
-  function disposer() {
-    const W = stage.clientWidth;
-    const g = 12;
-    stage.dataset.vue = vue;
-
-    if (vue === 'un') {
-      const w = Math.min(380, W), h = 210;
-      tuiles.forEach((t, i) => {
-        t.classList.toggle('is-out', i > 0);
-        poser(t, (W - w) / 2, 10, w, h);
-        if (i === 0) { t.dataset.etat = 'cours'; t.querySelector('.bien-nom').textContent = LOTS[0][0]; t.querySelector('.bien-etat').textContent = 'Moquette de la chambre : nettoyage jeudi à 9 h'; }
-      });
-      stage.style.height = h + 20 + 'px';
-    }
-
-    if (vue === 'douze') {
-      const cols = W >= 820 ? 4 : W >= 520 ? 3 : 2;
-      const w = (W - g * (cols - 1)) / cols, h = 74;
-      tuiles.forEach((t, i) => {
-        t.classList.remove('is-out');
-        t.dataset.etat = LOTS[i][1];
-        t.querySelector('.bien-nom').textContent = LOTS[i][0];
-        t.querySelector('.bien-etat').textContent = ETATS[LOTS[i][1]];
-        poser(t, (i % cols) * (w + g), Math.floor(i / cols) * (h + g), w, h);
-      });
-      stage.style.height = Math.ceil(12 / cols) * (h + g) - g + 'px';
-    }
-
-    if (vue === 'immeuble') {
-      const w = Math.min(230, (W - 40) / 2), h = 44, gi = 6, marge = 14;
-      const largeur = w * 2 + gi, x0 = (W - largeur) / 2, y0 = marge + 4;
-      tuiles.forEach((t, i) => {
-        const etage = 5 - Math.floor(i / 2);   // lot 1 au rez-de-chaussée
-        t.classList.remove('is-out');
-        t.dataset.etat = IMMEUBLE_ETATS[i];
-        t.querySelector('.bien-nom').textContent = 'Lot ' + (i + 1);
-        t.querySelector('.bien-etat').textContent = ETATS[IMMEUBLE_ETATS[i]];
-        poser(t, x0 + (i % 2) * (w + gi), y0 + etage * (h + gi), w, h);
-      });
-      const haut = 6 * (h + gi) - gi;
-      batiment.style.transform = `translate(${Math.round(x0 - marge)}px, 4px)`;
-      batiment.style.width = Math.round(largeur + marge * 2) + 'px';
-      batiment.style.height = Math.round(haut + marge * 2) + 'px';
-      stage.style.height = haut + marge * 2 + 8 + 'px';
-    }
-  }
-
-  function choisir(v) {
-    vue = v;
-    segs.forEach((s) => {
-      const on = s.dataset.vue === v;
-      s.classList.toggle('is-on', on);
-      s.setAttribute('aria-pressed', on);
-    });
-    resume.textContent = VUES[v].resume;
-    pour.textContent = VUES[v].pour;
-    lien.textContent = VUES[v].lien[0];
-    lien.href = VUES[v].lien[1];
-    disposer();
-  }
-
-  segs.forEach((s) => s.addEventListener('click', () => choisir(s.dataset.vue)));
-  window.addEventListener('resize', disposer);
-  disposer();
+  prev.addEventListener('click', () => rail.scrollBy({ left: -pas(), behavior: calme ? 'auto' : 'smooth' }));
+  next.addEventListener('click', () => rail.scrollBy({ left: pas(), behavior: calme ? 'auto' : 'smooth' }));
+  rail.addEventListener('scroll', etat, { passive: true });
+  window.addEventListener('resize', etat);
+  etat();
 })();
 
 document.getElementById('year').textContent = new Date().getFullYear();

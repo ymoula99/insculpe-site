@@ -11,48 +11,51 @@
 </head>
 <body>
 
-<header class="top">
-  <nav class="nav" aria-label="Navigation principale">
-    <a class="wordmark" href="index.html">INSCULPE<b>.</b></a>
-    <div class="nav-links">
-      <a href="pros.html">Professionnels</a>
-      <a href="proprietaires-bailleurs.html">Propriétaires</a>
-      <a href="proprietaire-occupant.html">Ma maison</a>
-      <a href="#tarifs">Tarifs</a>
-      <a href="#faq">Questions</a>
-      <a href="https://chat.insculpe.com">Essayer l'assistant</a>
-      <a class="nav-keep" href="https://chat.insculpe.com/connexion">Se connecter</a>
-      <a class="btn btn--small nav-keep" href="https://chat.insculpe.com/inscription">Créer mon espace</a>
-    </div>
-  </nav>
-</header>
-
 <main>
 
-<!-- ═══ HERO : le bien, couche par couche ═══ -->
+<!-- ═══ HERO : bloc bleu, capsule d'action, pile animée ═══ -->
 <section class="hero" id="top">
+  <header class="top">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="wordmark" href="index.html">INSCULPE<b>.</b></a>
+      <div class="nav-links">
+        <a href="pros.html">Professionnels</a>
+        <a href="proprietaires-bailleurs.html">Propriétaires</a>
+        <a href="proprietaire-occupant.html">Ma maison</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#faq">Questions</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-login" href="https://chat.insculpe.com/connexion">Se connecter</a>
+        <a class="btn btn--marine btn--small" href="https://chat.insculpe.com/inscription">Créer mon espace</a>
+      </div>
+    </nav>
+  </header>
+
   <div class="wrap hero-grid">
-
     <div class="hero-text">
-      <h1>Le système d'exploitation du bien immobilier.</h1>
-      <p class="lead">Les lieux, ce qu'ils contiennent, qui décide, tout ce qui s'y est passé&nbsp;: INSCULPE réunit chaque bien en un seul système. Vous lui écrivez une phrase, il fait le reste.</p>
+      <h1>Le système <span class="surligne">d'exploitation</span> de votre bien</h1>
+      <p class="lead">Les lieux, ce qu'ils contiennent, qui décide, tout ce qui s'y est passé. Vous écrivez une phrase, INSCULPE fait le reste.</p>
 
-      <div class="demo" id="demo">
+      <div class="capsule" id="demo">
         <div class="demo-tabs" role="group" aria-label="Choisir un exemple">
           <button type="button" class="tab is-on" data-sc="maison" aria-pressed="true">Une maison</button>
           <button type="button" class="tab" data-sc="studio" aria-pressed="false">Un studio loué</button>
           <button type="button" class="tab" data-sc="immeuble" aria-pressed="false">Un immeuble</button>
         </div>
         <div class="demo-talk" aria-live="polite">
-          <p class="msg msg--in"><span id="msgIn">La moquette de la chambre est à nettoyer.</span><i class="caret" aria-hidden="true"></i></p>
-          <p class="msg msg--out" id="msgOut">Nettoyage de la moquette&nbsp;: 480&nbsp;€, prix ferme, jeudi à 9&nbsp;h. Je confirme&nbsp;?</p>
+          <p class="champ"><span id="msgIn">La moquette de la chambre est à nettoyer.</span><i class="caret" aria-hidden="true"></i></p>
+          <p class="reponse" id="msgOut">Nettoyage de la moquette&nbsp;: 480&nbsp;€, prix ferme, jeudi à 9&nbsp;h. Je confirme&nbsp;?</p>
         </div>
+        <a class="btn btn--large" href="https://chat.insculpe.com">Essayer l'assistant</a>
+        <p class="dispo">Objectif du pilote&nbsp;: première réponse en moins de 5&nbsp;minutes</p>
       </div>
 
-      <div class="hero-ctas">
-        <a class="btn" href="#contact">Demander une démo</a>
-        <a class="btn btn--ghost" href="https://chat.insculpe.com">Essayer l'assistant</a>
-      </div>
+      <ul class="coches">
+        <li>Rien à installer</li>
+        <li>Devis soumis à votre accord</li>
+        <li>Un humain en cas de doute</li>
+      </ul>
     </div>
 
     <div class="stage" id="stage">
@@ -65,13 +68,12 @@
             <rect class="room" data-room="sdb" x="170" y="110" width="108" height="60"/>
             <rect class="room" data-room="chambre" x="22" y="170" width="148" height="108"/>
             <rect class="room" data-room="entree" x="170" y="170" width="108" height="108"/>
-            <path class="door" d="M150 170h-26M170 196v26M214 170h26M170 60v24"/>
           </svg>
         </div>
 
         <div class="plate" style="--i:1" data-layer="inventaire">
           <svg viewBox="0 0 300 300">
-            <rect class="eq eq--area" data-eq="moquette" x="36" y="184" width="120" height="80" rx="4"/>
+            <rect class="eq" data-eq="moquette" x="36" y="184" width="120" height="80" rx="4"/>
             <rect class="eq" data-eq="chaudiere" x="236" y="36" width="28" height="28" rx="3"/>
             <circle class="eq" data-eq="interphone" cx="252" cy="252" r="11"/>
             <rect class="eq" x="44" y="44" width="54" height="22" rx="3"/>
@@ -92,7 +94,7 @@
 
         <div class="plate" style="--i:3" data-layer="regles">
           <svg viewBox="0 0 300 300">
-            <path class="rail" d="M48 78h204M48 126h204M48 174h204M48 222h204"/>
+            <path class="rail-trait" d="M48 78h204M48 126h204M48 174h204M48 222h204"/>
             <circle class="knob" cx="112" cy="78" r="10"/>
             <circle class="knob" cx="196" cy="126" r="10"/>
             <circle class="knob" cx="84" cy="174" r="10"/>
@@ -127,120 +129,129 @@
         <li style="--i:5" data-layer="carnet"><b>Le carnet</b><span></span></li>
       </ol>
 
+      <p class="pastille"><span>à partir de</span><b>14 €</b><span>par bien et par mois, indicatif</span></p>
+
       <p class="readout" id="readout" aria-hidden="true"><b></b><span></span></p>
     </div>
-
   </div>
 </section>
 
-<!-- ═══ LES SIX COUCHES ═══ -->
-<section class="couches" id="couches">
+<!-- ═══ LES SIX COUCHES : rail de cartes ═══ -->
+<section class="bloc couches" id="couches">
   <div class="wrap">
-    <div class="sect-head">
-      <h2>Un bien, six couches.</h2>
-      <p>Chaque demande traverse les mêmes couches, dans le même ordre. C'est ce qui permet de répondre juste, vite, et de pouvoir le prouver ensuite.</p>
-    </div>
-    <ol class="couche-list">
-      <li>
-        <h3>Les lieux</h3>
-        <p>L'immeuble, le lot, chaque pièce. Une demande pointe toujours vers un endroit précis.</p>
-        <p class="ex">Chambre, 2ᵉ étage, 31 m²</p>
-      </li>
-      <li>
-        <h3>L'inventaire</h3>
-        <p>Équipements, matériaux, garanties, contrats d'entretien, documents.</p>
-        <p class="ex">Chaudière gaz de 2009, révisée en octobre</p>
-      </li>
-      <li>
-        <h3>Les personnes</h3>
-        <p>Qui habite, qui possède, qui gère, et qui a le droit de dire oui.</p>
-        <p class="ex">Accord du propriétaire au-delà de 300 €</p>
-      </li>
-      <li>
-        <h3>Les règles</h3>
-        <p>Vos seuils, vos préférences, vos artisans attitrés, et la loi quand le bien est loué.</p>
-        <p class="ex">Jamais d'intervention avant 10 h</p>
-      </li>
-      <li>
-        <h3>Les demandes</h3>
-        <p>Interventions en cours, entretien prévu, devis en attente de votre accord.</p>
-        <p class="ex">Climatisation à poser, devis ferme reçu</p>
-      </li>
-      <li>
-        <h3>Le carnet</h3>
-        <p>Tout ce qui s'est passé, daté et prouvé. On y ajoute des lignes, on n'en efface jamais.</p>
-        <p class="ex">12 mars, moquette nettoyée, photo à l'appui</p>
-      </li>
-    </ol>
-    <p class="couche-note">Situation inhabituelle, gros montant ou simple doute&nbsp;: un humain décide, toujours.</p>
+    <h2 class="titre">Un bien, six couches</h2>
+    <p class="chapo">Chaque demande traverse les mêmes couches, dans le même ordre. C'est ce qui permet de répondre juste, vite, et de pouvoir le prouver ensuite.</p>
+  </div>
+  <ol class="rail" id="rail">
+    <li class="carte carte--bleu">
+      <div><h3>Les lieux</h3><p>L'immeuble, le lot, chaque pièce. Une demande pointe toujours vers un endroit précis.</p></div>
+      <p class="ex">Chambre, 2ᵉ étage, 31 m²</p>
+    </li>
+    <li class="carte carte--blanc">
+      <div><h3>L'inventaire</h3><p>Équipements, matériaux, garanties, contrats d'entretien, documents.</p></div>
+      <p class="ex">Chaudière gaz de 2009, révisée en octobre</p>
+    </li>
+    <li class="carte carte--marine">
+      <div><h3>Les personnes</h3><p>Qui habite, qui possède, qui gère, et qui a le droit de dire oui.</p></div>
+      <p class="ex">Accord du propriétaire au-delà de 300 €</p>
+    </li>
+    <li class="carte carte--blanc">
+      <div><h3>Les règles</h3><p>Vos seuils, vos préférences, vos artisans attitrés, et la loi quand le bien est loué.</p></div>
+      <p class="ex">Jamais d'intervention avant 10 h</p>
+    </li>
+    <li class="carte carte--bleu">
+      <div><h3>Les demandes</h3><p>Interventions en cours, entretien prévu, devis en attente de votre accord.</p></div>
+      <p class="ex">Climatisation à poser, devis ferme reçu</p>
+    </li>
+    <li class="carte carte--laiton">
+      <div><h3>Le carnet</h3><p>Tout ce qui s'est passé, daté et prouvé. On y ajoute des lignes, on n'en efface jamais.</p></div>
+      <p class="ex">12 mars, moquette nettoyée, photo à l'appui</p>
+    </li>
+  </ol>
+  <div class="fleches">
+    <button type="button" class="fleche" id="railPrev" aria-label="Couche précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="fleche" id="railNext" aria-label="Couche suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </section>
 
-<!-- ═══ DU BIEN AU PARC ═══ -->
-<section class="parc" id="parc">
+<!-- ═══ TROIS FAÇONS DE S'EN SERVIR ═══ -->
+<section class="bloc bloc--blanc usages" id="pourqui">
   <div class="wrap">
-    <div class="sect-head">
-      <h2>Un bien, puis tous les autres.</h2>
-      <p>Le système est le même pour une maison, douze lots ou un immeuble entier. Seule la vue change.</p>
-    </div>
+    <h2 class="titre">Un système, trois façons de s'en servir</h2>
+    <div class="usage-grid">
 
-    <div class="parc-switch" role="group" aria-label="Changer de vue">
-      <button type="button" class="seg is-on" data-vue="un" aria-pressed="true">Une maison</button>
-      <button type="button" class="seg" data-vue="douze" aria-pressed="false">Douze lots</button>
-      <button type="button" class="seg" data-vue="immeuble" aria-pressed="false">Un immeuble</button>
-    </div>
+      <article class="usage">
+        <div class="usage-vue usage-vue--un" aria-hidden="true"><i></i></div>
+        <div class="usage-corps">
+          <h3>Votre maison</h3>
+          <p>Un seul contact pour toutes les demandes de la maison, du lit à monter à la climatisation à poser.</p>
+          <a class="btn btn--large" href="proprietaire-occupant.html">Voir l'offre Ma maison</a>
+        </div>
+      </article>
 
-    <div class="parc-board">
-      <p class="parc-resume" id="parcResume" aria-live="polite">Maison, Paris 16ᵉ. Une demande en cours, rien n'attend votre accord.</p>
-      <div class="parc-stage" id="parcStage" data-vue="un">
-        <div class="batiment" aria-hidden="true"></div>
-      </div>
-      <p class="parc-pour">
-        <span id="parcPour">Pour celles et ceux qui veulent un seul contact pour toute la maison.</span>
-        <a id="parcLien" href="proprietaire-occupant.html">Voir l'offre Ma maison</a>
-      </p>
+      <article class="usage">
+        <div class="usage-vue usage-vue--douze" aria-hidden="true"><i></i><i></i><i class="cours"></i><i></i><i></i><i></i><i></i><i class="accord"></i><i></i><i></i><i class="cours"></i><i></i></div>
+        <div class="usage-corps">
+          <h3>Vos biens en location</h3>
+          <p>Vos locataires écrivent, le système répond, coordonne l'artisan et tranche qui paie selon la loi.</p>
+          <a class="btn btn--large" href="proprietaires-bailleurs.html">Voir l'offre Propriétaires</a>
+        </div>
+      </article>
+
+      <article class="usage">
+        <div class="usage-vue usage-vue--immeuble" aria-hidden="true"><div><i></i><i></i><i></i><i class="accord"></i><i></i><i></i><i></i><i></i><i class="cours"></i><i></i></div></div>
+        <div class="usage-corps">
+          <h3>Votre parc ou votre immeuble</h3>
+          <p>Agences, syndics, administrateurs de biens&nbsp;: le flux technique absorbé, sous votre marque.</p>
+          <a class="btn btn--large" href="pros.html">Voir l'offre pro</a>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
 
-<!-- ═══ ENGAGEMENTS ═══ -->
-<section class="mesures">
-  <div class="wrap">
-    <div class="sect-head">
-      <h2>Ce que nous mesurons.</h2>
-      <p>Les objectifs du programme pilote. Le système les mesure en continu, personne ne les estime.</p>
+<!-- ═══ LE CARNET : bloc sombre ═══ -->
+<section class="bloc bloc--marine carnet" id="carnet">
+  <div class="wrap carnet-grid">
+    <div class="carnet-page" aria-hidden="true">
+      <p class="carnet-nom">Carnet de la maison</p>
+      <ul>
+        <li><time>lun. 19:42</time><span>Demande reçue</span></li>
+        <li><time>lun. 19:43</time><span>Devis ferme de 480 € proposé</span></li>
+        <li><time>lun. 20:10</time><span>Accord du propriétaire</span></li>
+        <li><time>jeu. 09:02</time><span>Intervenant sur place</span></li>
+        <li class="grave"><time>jeu. 11:36</time><span>Moquette nettoyée, photo à l'appui</span></li>
+      </ul>
     </div>
-    <dl class="mesure-grid">
-      <div><dt>moins de 5 min</dt><dd>pour la première réponse, nuits et week-ends compris</dd></div>
-      <div><dt>moins d'1 h</dt><dd>pour prévenir le bon artisan et proposer un créneau</dd></div>
-      <div><dt>moins de 3 h</dt><dd>de votre temps par bien et par an</dd></div>
-      <div><dt>100 %</dt><dd>des actions au carnet, avec leur justification</dd></div>
+    <div class="carnet-texte">
+      <h2 class="titre">Gravé. Pour toujours.</h2>
+      <p>Dans dix ans, vous saurez encore qui a réparé quoi, quand, et pour combien. Le carnet suit le bien, pas votre mémoire ni vos cartons d'archives.</p>
+      <p class="carnet-note">Situation inhabituelle, gros montant ou simple doute&nbsp;: un humain décide, toujours.</p>
+      <a class="btn" href="#contact">Demander une démo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MESURES : cartes inclinées ═══ -->
+<section class="bloc mesures">
+  <div class="wrap">
+    <h2 class="titre">Ce que nous mesurons</h2>
+    <dl class="mosaique">
+      <div class="tuile tuile--bleu"><dt>5 min</dt><dd>au plus pour la première réponse, nuits et week-ends compris</dd></div>
+      <div class="tuile tuile--blanc"><dt>1 h</dt><dd>au plus pour prévenir le bon artisan et proposer un créneau</dd></div>
+      <div class="tuile tuile--laiton"><dt>3 h</dt><dd>au plus de votre temps par bien et par an</dd></div>
+      <div class="tuile tuile--marine"><dt>100 %</dt><dd>des actions au carnet, avec leur justification</dd></div>
     </dl>
-  </div>
-</section>
-
-<!-- ═══ CONFORMITÉ ═══ -->
-<section class="conf" id="conformite">
-  <div class="wrap">
-    <div class="sect-head">
-      <h2>Vos données restent vos données.</h2>
-    </div>
-    <ul class="conf-list">
-      <li><h3>Hébergement européen</h3><p>Données et traitements en Union européenne, de bout en bout.</p></li>
-      <li><h3>Le strict nécessaire</h3><p>Le système ne lit que le message et la fiche du logement. Jamais la vie privée des personnes.</p></li>
-      <li><h3>Aucun entraînement</h3><p>Vos échanges ne servent à entraîner personne. Ils restent vos échanges.</p></li>
-      <li><h3>Tout vous appartient</h3><p>Le carnet complet de votre bien vous est remis sur simple demande.</p></li>
-    </ul>
+    <p class="mesures-note">Ce sont les objectifs du programme pilote. Le système les mesure en continu, personne ne les estime.</p>
   </div>
 </section>
 
 <!-- ═══ TARIFS ═══ -->
-<section class="tarifs" id="tarifs">
+<section class="bloc bloc--blanc tarifs" id="tarifs">
   <div class="wrap">
-    <div class="sect-head">
-      <h2>Des tarifs simples.</h2>
-      <p>Indicatifs pendant la phase pilote, sans engagement de durée.</p>
-    </div>
+    <h2 class="titre">Des tarifs simples</h2>
+    <p class="chapo">Indicatifs pendant la phase pilote, sans engagement de durée.</p>
     <div class="plans">
       <div class="plan">
         <h3>Ma maison</h3>
@@ -252,7 +263,7 @@
           <li>Devis toujours soumis à votre accord</li>
           <li>Carnet d'entretien infalsifiable</li>
         </ul>
-        <a class="btn btn--ghost" href="proprietaire-occupant.html">Voir l'offre Ma maison</a>
+        <a class="btn btn--trait btn--large" href="proprietaire-occupant.html">Voir l'offre Ma maison</a>
       </div>
       <div class="plan plan--star">
         <h3>Propriétaires</h3>
@@ -264,7 +275,7 @@
           <li>Artisans coordonnés, relances automatiques</li>
           <li>Suivi mensuel par bien</li>
         </ul>
-        <a class="btn" href="#contact">Demander une démo</a>
+        <a class="btn btn--large" href="#contact">Demander une démo</a>
       </div>
       <div class="plan">
         <h3>Professionnels</h3>
@@ -276,19 +287,30 @@
           <li>Engagements de service</li>
           <li>Interlocuteur dédié</li>
         </ul>
-        <a class="btn btn--ghost" href="pros.html">Voir l'offre pro</a>
+        <a class="btn btn--trait btn--large" href="pros.html">Voir l'offre pro</a>
       </div>
     </div>
     <p class="tarifs-note">La tarification définitive sera arrêtée avec les clients du programme pilote.</p>
   </div>
 </section>
 
+<!-- ═══ DONNÉES ═══ -->
+<section class="bloc conf" id="conformite">
+  <div class="wrap">
+    <h2 class="titre">Vos données restent vos données</h2>
+    <ul class="conf-list">
+      <li><h3>Hébergement européen</h3><p>Données et traitements en Union européenne, de bout en bout.</p></li>
+      <li><h3>Le strict nécessaire</h3><p>Le système ne lit que le message et la fiche du logement. Jamais la vie privée des personnes.</p></li>
+      <li><h3>Aucun entraînement</h3><p>Vos échanges ne servent à entraîner personne. Ils restent vos échanges.</p></li>
+      <li><h3>Tout vous appartient</h3><p>Le carnet complet de votre bien vous est remis sur simple demande.</p></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ═══ FAQ ═══ -->
-<section class="faq" id="faq">
+<section class="bloc bloc--blanc faq" id="faq">
   <div class="wrap faq-wrap">
-    <div class="sect-head">
-      <h2>Les questions qu'on nous pose.</h2>
-    </div>
+    <h2 class="titre">Les questions qu'on nous pose</h2>
     <div class="faq-list">
       <details>
         <summary>C'est un robot qui décide de qui paie ?</summary>
@@ -321,11 +343,11 @@
 <!-- ═══ CONTACT ═══ -->
 <section class="final" id="contact">
   <div class="wrap">
-    <h2>Donnez un système à votre bien.</h2>
+    <h2 class="titre">Donnez un système à votre bien</h2>
     <p>Une démonstration suffit pour comprendre. Amenez votre pire dossier, on le traite devant vous.</p>
     <div class="final-ctas">
-      <a class="btn btn--blanc" href="mailto:contact@insculpe.com?subject=Demande%20de%20d%C3%A9mo%20INSCULPE">Demander une démo</a>
-      <a class="btn btn--trait" href="mailto:contact@insculpe.com?subject=Candidature%20programme%20pilote">Rejoindre le pilote</a>
+      <a class="btn" href="mailto:contact@insculpe.com?subject=Demande%20de%20d%C3%A9mo%20INSCULPE">Demander une démo</a>
+      <a class="btn btn--clair" href="mailto:contact@insculpe.com?subject=Candidature%20programme%20pilote">Rejoindre le pilote</a>
     </div>
   </div>
 </section>
@@ -348,6 +370,8 @@
     <p class="foot-legal">© <span id="year">2026</span> INSCULPE, du latin <em>insculpere</em>&nbsp;: graver dans. Hébergé en Union européenne.</p>
   </div>
 </footer>
+
+<a class="aide" href="https://chat.insculpe.com">Écrire à l'assistant</a>
 
 <script src="assets/home.js"></script>
 </body>
