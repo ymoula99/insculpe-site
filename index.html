@@ -3,376 +3,276 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="INSCULPE réunit chaque bien immobilier en un seul système : les lieux, l'inventaire, les personnes, les règles, les demandes et le carnet. Vous lui écrivez, il s'en occupe.">
-<title>INSCULPE — Le système d'exploitation du bien immobilier</title>
+<title>Pierlly — Vérifiez ce que votre gestion locative vous laisse</title>
+<meta name="description" content="Pierlly gère votre bien locatif : réponse aux locataires en quelques minutes, loyers suivis chaque jour, relevé limpide. Une IA fait le travail répétitif, une personne répond de votre bien.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B1B1F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/pierlly.css">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 
+
+<a class="annonce" href="agences.html">Vous dirigez une agence ? Nous rachetons des portefeuilles de gérance. <b>En savoir plus</b></a>
+<header class="nav" id="nav">
+  <div class="cadre-page">
+    <a class="logo" href="index.html" aria-label="Pierlly, accueil"><svg viewBox="0 0 186 234" aria-hidden="true"><rect class="fut" width="40" height="234"/><path class="panse" d="M58 0h44.500a83.500 83.500 0 0 1 0 167H58z"/><path class="creux" d="M58 27h23.500a56.500 56.500 0 0 1 0 113H58z"/></svg>ierlly</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="index.html" aria-current="page">Propriétaires</a></li>
+        <li><a href="agences.html">Agences</a></li>
+        <li><a href="investisseurs.html">Investisseurs</a></li>
+        <li class="toujours"><a class="bouton petit" href="#contact">Nous écrire</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
 <main>
 
-<!-- ═══ HERO : bloc bleu, capsule d'action, pile animée ═══ -->
-<section class="hero" id="top">
-  <header class="top">
-    <nav class="nav" aria-label="Navigation principale">
-      <a class="wordmark" href="index.html">INSCULPE<b>.</b></a>
-      <div class="nav-links">
-        <a href="pros.html">Professionnels</a>
-        <a href="proprietaires-bailleurs.html">Propriétaires</a>
-        <a href="proprietaire-occupant.html">Ma maison</a>
-        <a href="#tarifs">Tarifs</a>
-        <a href="#faq">Questions</a>
-      </div>
-      <div class="nav-actions">
-        <a class="nav-login" href="https://chat.insculpe.com/connexion">Se connecter</a>
-        <a class="btn btn--marine btn--small" href="https://chat.insculpe.com/inscription">Créer mon espace</a>
-      </div>
-    </nav>
-  </header>
-
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <h1>Le système <span class="surligne">d'exploitation</span> de votre bien</h1>
-      <p class="lead">Les lieux, ce qu'ils contiennent, qui décide, tout ce qui s'y est passé. Vous écrivez une phrase, INSCULPE fait le reste.</p>
-
-      <div class="capsule" id="demo">
-        <div class="demo-tabs" role="group" aria-label="Choisir un exemple">
-          <button type="button" class="tab is-on" data-sc="maison" aria-pressed="true">Une maison</button>
-          <button type="button" class="tab" data-sc="studio" aria-pressed="false">Un studio loué</button>
-          <button type="button" class="tab" data-sc="immeuble" aria-pressed="false">Un immeuble</button>
-        </div>
-        <div class="demo-talk" aria-live="polite">
-          <p class="champ"><span id="msgIn">La moquette de la chambre est à nettoyer.</span><i class="caret" aria-hidden="true"></i></p>
-          <p class="reponse" id="msgOut">Nettoyage de la moquette&nbsp;: 480&nbsp;€, prix ferme, jeudi à 9&nbsp;h. Je confirme&nbsp;?</p>
-        </div>
-        <a class="btn btn--large" href="https://chat.insculpe.com">Essayer l'assistant</a>
-        <p class="dispo">Objectif du pilote&nbsp;: première réponse en moins de 5&nbsp;minutes</p>
-      </div>
-
-      <ul class="coches">
-        <li>Rien à installer</li>
-        <li>Devis soumis à votre accord</li>
-        <li>Un humain en cas de doute</li>
-      </ul>
+<section class="heros scene sombre" id="heros">
+  <div class="cadre-page">
+    <p class="surtitre" data-e style="--e:0">Gestion locative augmentée par l'IA</p>
+    <h1 data-e style="--e:1">Ce que votre bien vous laisse vraiment.</h1>
+    <p class="chapeau" data-e style="--e:2">Envoyez votre dernier relevé de gérance. Réponse écrite sous deux jours ouvrés, gratuite, sans rien changer.</p>
+    <div class="actions" data-e style="--e:3">
+      <a class="bouton" href="mailto:contact@pierlly.fr?subject=V%C3%A9rification%20de%20mon%20relev%C3%A9%20de%20g%C3%A9rance">Faire vérifier mon relevé</a>
+      <a class="bouton contour" href="#calcul">Faire le calcul</a>
     </div>
+  </div>
+  <div class="sol" aria-hidden="true" data-e style="--e:5"><div class="dalles"><div class="dalle "><small>Loyer encaissé</small><b>1 240 €</b></div><div class="dalle photo p1"></div><div class="dalle pleine"><small>Votre relevé</small><b>Décembre est prêt</b></div><div class="dalle "><small>Locataire, 19 h 42</small><b>« Plus d'eau chaude depuis ce soir. »</b></div><div class="dalle "><small>Révision du loyer</small><b>Notifiée le 1er février</b></div><div class="dalle accent"><small>Réponse en 2 minutes</small><b>« Un chauffagiste passe samedi à 9 h. »</b></div><div class="dalle photo p2"></div><div class="dalle "><small>Devis reçu</small><b>640 €, accord demandé</b></div><div class="dalle pleine"><small>Préavis reçu</small><b>Annonce prête le jour même</b></div><div class="dalle "><small>Quittance</small><b>Envoyée au locataire</b></div><div class="dalle photo p3"></div><div class="dalle "><small>Journal</small><b>10 actes inscrits aujourd'hui</b></div></div></div>
+</section>
 
-    <div class="stage" id="stage">
-      <div class="stack" aria-hidden="true">
-
-        <div class="plate" style="--i:0" data-layer="lieux">
-          <svg viewBox="0 0 300 300">
-            <rect class="room" data-room="sejour" x="22" y="22" width="148" height="148"/>
-            <rect class="room" data-room="cuisine" x="170" y="22" width="108" height="88"/>
-            <rect class="room" data-room="sdb" x="170" y="110" width="108" height="60"/>
-            <rect class="room" data-room="chambre" x="22" y="170" width="148" height="108"/>
-            <rect class="room" data-room="entree" x="170" y="170" width="108" height="108"/>
-          </svg>
-        </div>
-
-        <div class="plate" style="--i:1" data-layer="inventaire">
-          <svg viewBox="0 0 300 300">
-            <rect class="eq" data-eq="moquette" x="36" y="184" width="120" height="80" rx="4"/>
-            <rect class="eq" data-eq="chaudiere" x="236" y="36" width="28" height="28" rx="3"/>
-            <circle class="eq" data-eq="interphone" cx="252" cy="252" r="11"/>
-            <rect class="eq" x="44" y="44" width="54" height="22" rx="3"/>
-            <circle class="eq" cx="124" cy="120" r="9"/>
-            <rect class="eq" x="192" y="124" width="36" height="20" rx="3"/>
-            <circle class="eq" cx="196" cy="48" r="8"/>
-          </svg>
-        </div>
-
-        <div class="plate" style="--i:2" data-layer="personnes">
-          <svg viewBox="0 0 300 300">
-            <path class="link" d="M96 104 L204 104 L150 206 Z"/>
-            <circle class="who" data-who="proprio" cx="96" cy="104" r="26"/>
-            <circle class="who" data-who="occupant" cx="204" cy="104" r="26"/>
-            <circle class="who" data-who="pro" cx="150" cy="206" r="26"/>
-          </svg>
-        </div>
-
-        <div class="plate" style="--i:3" data-layer="regles">
-          <svg viewBox="0 0 300 300">
-            <path class="rail-trait" d="M48 78h204M48 126h204M48 174h204M48 222h204"/>
-            <circle class="knob" cx="112" cy="78" r="10"/>
-            <circle class="knob" cx="196" cy="126" r="10"/>
-            <circle class="knob" cx="84" cy="174" r="10"/>
-            <circle class="knob" cx="164" cy="222" r="10"/>
-          </svg>
-        </div>
-
-        <div class="plate" style="--i:4" data-layer="demandes">
-          <svg viewBox="0 0 300 300">
-            <rect class="ticket" x="40" y="44" width="100" height="62" rx="6"/>
-            <rect class="ticket" x="160" y="44" width="100" height="62" rx="6"/>
-            <rect class="ticket ticket--new" x="40" y="126" width="220" height="130" rx="8"/>
-            <path class="ticket-lines" d="M62 162h120M62 190h170M62 218h90"/>
-          </svg>
-        </div>
-
-        <div class="plate" style="--i:5" data-layer="carnet">
-          <svg viewBox="0 0 300 300">
-            <path class="rows" d="M44 60h212M44 96h212M44 132h212M44 168h212M44 204h212"/>
-            <path class="engrave" pathLength="1" d="M44 240h212"/>
-          </svg>
-        </div>
-
-      </div>
-
-      <ol class="labels" id="labels">
-        <li style="--i:0" data-layer="lieux"><b>Les lieux</b><span></span></li>
-        <li style="--i:1" data-layer="inventaire"><b>L'inventaire</b><span></span></li>
-        <li style="--i:2" data-layer="personnes"><b>Les personnes</b><span></span></li>
-        <li style="--i:3" data-layer="regles"><b>Les règles</b><span></span></li>
-        <li style="--i:4" data-layer="demandes"><b>Les demandes</b><span></span></li>
-        <li style="--i:5" data-layer="carnet"><b>Le carnet</b><span></span></li>
-      </ol>
-
-      <p class="pastille"><span>à partir de</span><b>14 €</b><span>par bien et par mois, indicatif</span></p>
-
-      <p class="readout" id="readout" aria-hidden="true"><b></b><span></span></p>
+<section class="section" id="calcul">
+  <div class="cadre-page">
+    <div class="tete centre">
+      <p class="surtitre">Le calcul</p>
+      <h2>Deux lignes que votre relevé ne montre pas.</h2>
+      <p class="chapeau">Un logement vide entre deux locataires. Une révision de loyer oubliée. Entrez vos chiffres.</p>
     </div>
+    <div class="panneau"><div class="mur">
+      <form class="reglages" id="fuites" onsubmit="return false">
+        <div class="reglage">
+          <label for="fLoyer">Loyer mensuel hors charges <output id="foLoyer" for="fLoyer">1 240 €</output></label>
+          <input type="range" id="fLoyer" min="400" max="5000" step="10" value="1240">
+        </div>
+        <div class="reglage">
+          <label for="fVac">Semaines vides à chaque changement de locataire <output id="foVac" for="fVac">5</output></label>
+          <input type="range" id="fVac" min="0" max="16" step="1" value="5">
+        </div>
+        <div class="reglage">
+          <label for="fRot">Un changement de locataire tous les <output id="foRot" for="fRot">3 ans</output></label>
+          <input type="range" id="fRot" min="1" max="9" step="1" value="3">
+        </div>
+        <div class="reglage">
+          <label for="fRev">Années sans révision du loyer <output id="foRev" for="fRev">2</output></label>
+          <input type="range" id="fRev" min="0" max="6" step="1" value="2">
+        </div>
+        <div class="reglage">
+          <label for="fHono">Honoraires de gestion actuels <output id="foHono" for="fHono">7 %</output></label>
+          <input type="range" id="fHono" min="3" max="12" step="0.5" value="7">
+        </div>
+        <p class="legende">Hypothèse : une révision de 1,57 % par an, soit la variation de l'indice de référence des loyers au troisième trimestre 2026 (<a href="https://www.insee.fr/fr/statistiques/9081853">INSEE</a>). Une révision qui n'est pas demandée dans l'année qui suit sa date est perdue, et elle ne s'applique jamais rétroactivement (<a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1311">service-public.gouv.fr</a>). Ce calcul ne dit rien de votre agence : seul votre relevé le dira.</p>
+      </form>
+      <div class="bilan-fuites">
+        <p class="legende">Sur un loyer annuel possible de <b id="fTheo">14 880 €</b>, ce qui ne vous arrive pas</p>
+        <div class="barre" id="fBarre" role="img" aria-label="Répartition du loyer annuel">
+          <i class="net"></i><i class="hono"></i><i class="rev"></i><i class="vac"></i>
+        </div>
+        <ul class="lignes">
+          <li class="cle"><span><i class="vac"></i>Logement vide entre deux locataires</span><b class="tab" id="fMVac">477 €</b><small>N'apparaît sur aucun relevé</small></li>
+          <li class="cle"><span><i class="rev"></i>Révisions de loyer non appliquées</span><b class="tab" id="fMRev">450 €</b><small>N'apparaît sur aucun relevé</small></li>
+          <li><span><i class="hono"></i>Honoraires de gestion</span><b class="tab" id="fMHono">1 042 €</b><small>La seule ligne que vous voyez</small></li>
+        </ul>
+        <div class="total-fuites">
+          <p class="legende">Ce qui vous échappe sans figurer nulle part, chaque année</p>
+          <p class="chiffre tab" id="fCache">927 €</p>
+          <p class="legende" id="fRapport">Presque autant que vos honoraires.</p>
+        </div>
+        <a class="bouton" href="mailto:contact@pierlly.fr?subject=V%C3%A9rification%20de%20mon%20relev%C3%A9%20de%20g%C3%A9rance">Faire vérifier mon relevé</a>
+      </div>
+    </div></div>
   </div>
 </section>
 
-<!-- ═══ LES SIX COUCHES : rail de cartes ═══ -->
-<section class="bloc couches" id="couches">
-  <div class="wrap">
-    <h2 class="titre">Un bien, six couches</h2>
-    <p class="chapo">Chaque demande traverse les mêmes couches, dans le même ordre. C'est ce qui permet de répondre juste, vite, et de pouvoir le prouver ensuite.</p>
-  </div>
-  <ol class="rail" id="rail">
-    <li class="carte carte--bleu">
-      <div><h3>Les lieux</h3><p>L'immeuble, le lot, chaque pièce. Une demande pointe toujours vers un endroit précis.</p></div>
-      <p class="ex">Chambre, 2ᵉ étage, 31 m²</p>
-    </li>
-    <li class="carte carte--blanc">
-      <div><h3>L'inventaire</h3><p>Équipements, matériaux, garanties, contrats d'entretien, documents.</p></div>
-      <p class="ex">Chaudière gaz de 2009, révisée en octobre</p>
-    </li>
-    <li class="carte carte--marine">
-      <div><h3>Les personnes</h3><p>Qui habite, qui possède, qui gère, et qui a le droit de dire oui.</p></div>
-      <p class="ex">Accord du propriétaire au-delà de 300 €</p>
-    </li>
-    <li class="carte carte--blanc">
-      <div><h3>Les règles</h3><p>Vos seuils, vos préférences, vos artisans attitrés, et la loi quand le bien est loué.</p></div>
-      <p class="ex">Jamais d'intervention avant 10 h</p>
-    </li>
-    <li class="carte carte--bleu">
-      <div><h3>Les demandes</h3><p>Interventions en cours, entretien prévu, devis en attente de votre accord.</p></div>
-      <p class="ex">Climatisation à poser, devis ferme reçu</p>
-    </li>
-    <li class="carte carte--laiton">
-      <div><h3>Le carnet</h3><p>Tout ce qui s'est passé, daté et prouvé. On y ajoute des lignes, on n'en efface jamais.</p></div>
-      <p class="ex">12 mars, moquette nettoyée, photo à l'appui</p>
-    </li>
-  </ol>
-  <div class="fleches">
-    <button type="button" class="fleche" id="railPrev" aria-label="Couche précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button type="button" class="fleche" id="railNext" aria-label="Couche suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-</section>
-
-<!-- ═══ TROIS FAÇONS DE S'EN SERVIR ═══ -->
-<section class="bloc bloc--blanc usages" id="pourqui">
-  <div class="wrap">
-    <h2 class="titre">Un système, trois façons de s'en servir</h2>
-    <div class="usage-grid">
-
-      <article class="usage">
-        <div class="usage-vue usage-vue--un" aria-hidden="true"><i></i></div>
-        <div class="usage-corps">
-          <h3>Votre maison</h3>
-          <p>Un seul contact pour toutes les demandes de la maison, du lit à monter à la climatisation à poser.</p>
-          <a class="btn btn--large" href="proprietaire-occupant.html">Voir l'offre Ma maison</a>
-        </div>
-      </article>
-
-      <article class="usage">
-        <div class="usage-vue usage-vue--douze" aria-hidden="true"><i></i><i></i><i class="cours"></i><i></i><i></i><i></i><i></i><i class="accord"></i><i></i><i></i><i class="cours"></i><i></i></div>
-        <div class="usage-corps">
-          <h3>Vos biens en location</h3>
-          <p>Vos locataires écrivent, le système répond, coordonne l'artisan et tranche qui paie selon la loi.</p>
-          <a class="btn btn--large" href="proprietaires-bailleurs.html">Voir l'offre Propriétaires</a>
-        </div>
-      </article>
-
-      <article class="usage">
-        <div class="usage-vue usage-vue--immeuble" aria-hidden="true"><div><i></i><i></i><i></i><i class="accord"></i><i></i><i></i><i></i><i></i><i class="cours"></i><i></i></div></div>
-        <div class="usage-corps">
-          <h3>Votre parc ou votre immeuble</h3>
-          <p>Agences, syndics, administrateurs de biens&nbsp;: le flux technique absorbé, sous votre marque.</p>
-          <a class="btn btn--large" href="pros.html">Voir l'offre pro</a>
-        </div>
-      </article>
-
+<section class="section sombre" id="reponses">
+  <div class="cadre-page">
+    <div class="tete centre">
+      <p class="surtitre">Ce que nous en faisons</p>
+      <h2>Chaque ligne a sa réponse.</h2>
+      <p class="chapeau">Une IA fait le travail répétitif, à toute heure. Une personne répond de votre bien.</p>
     </div>
+    <div class="canaux">
+      <article>
+        <div class="ecran">
+          <div class="fiche bien"><i class="vignette"></i><div><small>Annonce prête, préavis reçu aujourd'hui</small><b>Deux-pièces, rue Oberkampf</b><p><span class="pastille">4 dossiers</span><span class="pastille">2 visites réservées</span></p></div></div>
+        </div>
+        <h3>Le logement vide</h3>
+        <p>L'annonce part le jour où le préavis arrive. Visites et dossiers sont traités à toute heure.</p>
+      </article>
+      <article>
+        <div class="ecran">
+          <div class="fiche"><small>Révision au 1er février</small><p class="operation tab">1 240,00 € × 148,06 ÷ 145,77</p><b class="grand tab">1 259,48 €</b><p><span class="pastille pleine">Notifiée au locataire</span></p></div>
+        </div>
+        <h3>La révision du loyer</h3>
+        <p>Calculée et notifiée à la date anniversaire du bail. Vous voyez la date et le calcul.</p>
+      </article>
+      <article>
+        <div class="ecran">
+          <div class="fil"><p class="bulle nous">Bonjour, votre loyer de décembre n'est pas encore arrivé. Tout va bien de votre côté ?</p><p class="bulle">Virement fait ce matin, désolé pour le retard.</p><span class="pastille">Premier jour de retard</span></div>
+        </div>
+        <h3>Le loyer en retard</h3>
+        <p>Une relance courtoise dès le premier jour, pas à la fin du mois.</p>
+      </article>
+      <article>
+        <div class="ecran">
+          <div class="fiche"><small>Devis, remplacement du chauffe-eau</small><b class="grand tab">640 €</b><p class="operation">Au-dessus de votre seuil d'accord</p><p><span class="pastille pleine">Accepter</span><span class="pastille">Demander un autre devis</span></p></div>
+        </div>
+        <h3>Les travaux</h3>
+        <p>Devis comparé, votre seuil d'accord respecté, photos avant et après.</p>
+      </article>
+    </div>
+    <p class="legende centre-texte">Écrans illustratifs. Indices de référence des loyers : INSEE, troisièmes trimestres 2025 et 2026.</p>
   </div>
 </section>
 
-<!-- ═══ LE CARNET : bloc sombre ═══ -->
-<section class="bloc bloc--marine carnet" id="carnet">
-  <div class="wrap carnet-grid">
-    <div class="carnet-page" aria-hidden="true">
-      <p class="carnet-nom">Carnet de la maison</p>
+<section class="section" id="avantages">
+  <div class="cadre-page">
+    <div class="tete centre">
+      <p class="surtitre">Barèmes en main</p>
+      <h2>Ce que les agences publient. Ce que nous faisons.</h2>
+      <p class="chapeau">Nous avons lu les barèmes publics de cinq enseignes. La colonne du milieu reprend ce qu'elles écrivent.</p>
+    </div>
+    <div class="panneau clair"><div class="comparatif" role="table" aria-label="Agences traditionnelles et Pierlly">
+      <div class="rang entete" role="row"><span role="columnheader"></span><span role="columnheader">Agences traditionnelles</span><span role="columnheader">Avec Pierlly</span></div>
+      <div class="rang" role="row"><b role="rowheader">Honoraires de gestion</b><span role="cell">7 % HT des encaissements, soit 8,4 % TTC, dans un grand réseau national. De 3,5 à 9 % TTC dans une maison de prestige parisienne.</span><span role="cell">Un seul taux, écrit dans le mandat et communiqué avec la vérification de votre relevé.</span></div>
+      <div class="rang" role="row"><b role="rowheader">Suivi des travaux</b><span role="cell">En supplément : 3 % du montant au-delà de 500 € dans une agence, 6 % dans une autre.</span><span role="cell">Compris. Devis comparé aux prix habituels, votre seuil d'accord respecté, photos avant et après.</span></div>
+      <div class="rang" role="row"><b role="rowheader">Aide à la déclaration des revenus fonciers</b><span role="cell">En supplément : 75 € par lot et par an dans une agence de réseau.</span><span role="cell">Comprise. L'état annuel est prêt dans votre espace, sans que vous le demandiez.</span></div>
+      <div class="rang" role="row"><b role="rowheader">Frais annexes</b><span role="cell">Frais fixes de 5 € par mois et par immeuble dans un réseau. Ailleurs, 4 € par mois de frais administratifs « dont accès extranet », 75 € par dossier de sinistre.</span><span role="cell">Aucun. Ce qui n'est pas dans le mandat n'est pas facturé.</span></div>
+      <div class="rang" role="row"><b role="rowheader">Compte rendu</b><span role="cell">« Compte rendu de gestion trimestriel ou mensuel ». Dans une agence, l'envoi postal du rapport est facturé 20 € par trimestre.</span><span role="cell">Un relevé à jour en continu. Chaque acte y figure, avec sa date et sa raison.</span></div>
+      <div class="rang" role="row"><b role="rowheader">Révision du loyer</b><span role="cell">Prévue au mandat. Dans les pages que nous avons lues, aucune date d'application n'est indiquée.</span><span role="cell">Notifiée à la date anniversaire du bail, pour chaque bien. Vous voyez la date et le calcul.</span></div>
+      <div class="rang" role="row"><b role="rowheader">Quand un locataire écrit</b><span role="cell">Du lundi au vendredi, de 9 h à 18 h, pour une maison de prestige. Dans les pages que nous avons lues, ni délai de réponse ni astreinte pour la gérance.</span><span role="cell">Réponse en quelques minutes, à toute heure. La nuit et le week-end, les urgences sont traitées et un gestionnaire est prévenu.</span></div>
+      <div class="rang" role="row"><b role="rowheader">Si vous partez</b><span role="cell">150 € de clôture du mandat et 150 € de transmission du dossier au nouveau gestionnaire, dans une agence de réseau.</span><span role="cell">Aucun frais de sortie. Votre dossier vous est remis complet.</span></div>
+      <div class="rang" role="row"><b role="rowheader">Garanties</b><span role="cell">Carte professionnelle et garantie financière, de 110 000 € à 2,2 M€ selon les sociétés.</span><span role="cell">Les mêmes obligations légales : carte professionnelle, garantie financière, compte dédié à vos fonds.</span></div>
+    </div></div>
+    <p class="legende centre-texte" style="margin-top:20px">Relevé du 25 décembre 2026 sur les pages publiques et les barèmes d'honoraires de cinq enseignes. Les tarifs varient d'une agence à l'autre au sein d'un même réseau : les montants cités sont ceux de barèmes précis, pas des moyennes. Références communiquées sur demande.</p>
+  </div>
+</section>
+
+<section class="section brume" id="proprietaires">
+  <div class="cadre-page proprio">
+    <div class="releve" aria-label="Exemple de relevé mensuel">
+      <p class="bonjour">Bonjour Claire,</p>
+      <p class="legende">Revenus locatifs de décembre</p>
+      <p class="total">4 860 €</p>
+      <p class="legende">2 loyers sur 3 encaissés</p>
+      <div class="jauge" aria-hidden="true"><i></i><i></i><i class="attente"></i></div>
       <ul>
-        <li><time>lun. 19:42</time><span>Demande reçue</span></li>
-        <li><time>lun. 19:43</time><span>Devis ferme de 480 € proposé</span></li>
-        <li><time>lun. 20:10</time><span>Accord du propriétaire</span></li>
-        <li><time>jeu. 09:02</time><span>Intervenant sur place</span></li>
-        <li class="grave"><time>jeu. 11:36</time><span>Moquette nettoyée, photo à l'appui</span></li>
+        <li>Rue Oberkampf, Paris 11<sup>e</sup> <b>1 240 €</b><span>Encaissé le 3 décembre. Quittance envoyée.</span></li>
+        <li>Rue des Martyrs, Paris 9<sup>e</sup> <b>1 870 €</b><span>Encaissé le 5 décembre. Quittance envoyée.</span></li>
+        <li class="attente">Avenue de Saxe, Lyon 6<sup>e</sup> <b>1 750 €</b><span>En attente. Relance envoyée le 9, réponse du locataire le 10.</span></li>
       </ul>
     </div>
-    <div class="carnet-texte">
-      <h2 class="titre">Gravé. Pour toujours.</h2>
-      <p>Dans dix ans, vous saurez encore qui a réparé quoi, quand, et pour combien. Le carnet suit le bien, pas votre mémoire ni vos cartons d'archives.</p>
-      <p class="carnet-note">Situation inhabituelle, gros montant ou simple doute&nbsp;: un humain décide, toujours.</p>
-      <a class="btn" href="#contact">Demander une démo</a>
+    <div>
+      <div class="tete" style="margin-bottom:0">
+        <p class="surtitre">Votre relevé</p>
+        <h2>Tout ce qui compte, sur une seule page.</h2>
+        <p class="chapeau">Ce qui est encaissé, ce qui est en attente, ce qui a été fait dans chaque bien. Vous n'avez rien à demander.</p>
+      </div>
+      <ul class="points">
+        <li>Chaque loyer suivi au jour près, chaque retard expliqué.</li>
+        <li>Aucune dépense au-delà du seuil que vous avez fixé sans votre accord.</li>
+        <li>Une personne, avec un nom et une ligne directe, pour tout ce qui compte.</li>
+      </ul>
+      <p class="legende" style="margin-top:28px">Exemple de relevé. Personne et montants fictifs.</p>
     </div>
   </div>
 </section>
 
-<!-- ═══ MESURES : cartes inclinées ═══ -->
-<section class="bloc mesures">
-  <div class="wrap">
-    <h2 class="titre">Ce que nous mesurons</h2>
-    <dl class="mosaique">
-      <div class="tuile tuile--bleu"><dt>5 min</dt><dd>au plus pour la première réponse, nuits et week-ends compris</dd></div>
-      <div class="tuile tuile--blanc"><dt>1 h</dt><dd>au plus pour prévenir le bon artisan et proposer un créneau</dd></div>
-      <div class="tuile tuile--laiton"><dt>3 h</dt><dd>au plus de votre temps par bien et par an</dd></div>
-      <div class="tuile tuile--marine"><dt>100 %</dt><dd>des actions au carnet, avec leur justification</dd></div>
-    </dl>
-    <p class="mesures-note">Ce sont les objectifs du programme pilote. Le système les mesure en continu, personne ne les estime.</p>
-  </div>
-</section>
-
-<!-- ═══ TARIFS ═══ -->
-<section class="bloc bloc--blanc tarifs" id="tarifs">
-  <div class="wrap">
-    <h2 class="titre">Des tarifs simples</h2>
-    <p class="chapo">Indicatifs pendant la phase pilote, sans engagement de durée.</p>
-    <div class="plans">
-      <div class="plan">
-        <h3>Ma maison</h3>
-        <p class="prix">Sur candidature</p>
-        <p class="plan-desc">Pour votre résidence&nbsp;: un intendant, vos artisans, et le carnet d'entretien qui suit la maison.</p>
-        <ul>
-          <li>Un seul contact pour toutes les demandes</li>
-          <li>Vos artisans d'abord, notre réseau sinon</li>
-          <li>Devis toujours soumis à votre accord</li>
-          <li>Carnet d'entretien infalsifiable</li>
-        </ul>
-        <a class="btn btn--trait btn--large" href="proprietaire-occupant.html">Voir l'offre Ma maison</a>
+<section class="section sombre" id="systeme">
+  <div class="cadre-page journee">
+    <div>
+      <div class="tete" style="margin-bottom:0">
+        <p class="surtitre">Qui décide quoi</p>
+        <h2>L'IA travaille. Une personne répond de votre bien.</h2>
+        <p class="chapeau">L'IA ne décide pas seule de ce qui engage un propriétaire. Elle lit, elle prépare, elle exécute ce que les règles autorisent. Le reste arrive devant un gestionnaire, avec le dossier déjà monté.</p>
       </div>
-      <div class="plan plan--star">
-        <h3>Propriétaires</h3>
-        <p class="prix">14 € <small>par bien et par mois, indicatif</small></p>
-        <p class="plan-desc">Pour ceux qui gèrent leurs biens en direct, de 3 à 500 lots.</p>
-        <ul>
-          <li>Locataires répondus en minutes, 24 h/24</li>
-          <li>Qui paie quoi, tranché selon la loi</li>
-          <li>Artisans coordonnés, relances automatiques</li>
-          <li>Suivi mensuel par bien</li>
-        </ul>
-        <a class="btn btn--large" href="#contact">Demander une démo</a>
-      </div>
-      <div class="plan">
-        <h3>Professionnels</h3>
-        <p class="prix">Sur devis</p>
-        <p class="plan-desc">Agences immobilières, syndics de copropriété, administrateurs de biens, sous votre marque.</p>
-        <ul>
-          <li>Vos clients voient votre nom</li>
-          <li>Règles et seuils adaptés à votre parc</li>
-          <li>Engagements de service</li>
-          <li>Interlocuteur dédié</li>
-        </ul>
-        <a class="btn btn--trait btn--large" href="pros.html">Voir l'offre pro</a>
-      </div>
+      <ul class="doctrine">
+        <li><b>Le modèle lit</b><span>Messages, photos, relevés bancaires, devis : tout est compris et classé à l'arrivée.</span></li>
+        <li><b>Les règles décident</b><span>Des seuils écrits, tirés du mandat et de la loi. Pas de décision laissée au hasard d'un modèle.</span></li>
+        <li><b>Une personne tranche</b><span>Ce qui dépasse un seuil ou engage un conseil passe devant un gestionnaire.</span></li>
+        <li><b>Le journal garde trace</b><span>Chaque action est inscrite et chaînée à la précédente. Rien ne se modifie après coup.</span></li>
+      </ul>
     </div>
-    <p class="tarifs-note">La tarification définitive sera arrêtée avec les clients du programme pilote.</p>
-  </div>
-</section>
-
-<!-- ═══ DONNÉES ═══ -->
-<section class="bloc conf" id="conformite">
-  <div class="wrap">
-    <h2 class="titre">Vos données restent vos données</h2>
-    <ul class="conf-list">
-      <li><h3>Hébergement européen</h3><p>Données et traitements en Union européenne, de bout en bout.</p></li>
-      <li><h3>Le strict nécessaire</h3><p>Le système ne lit que le message et la fiche du logement. Jamais la vie privée des personnes.</p></li>
-      <li><h3>Aucun entraînement</h3><p>Vos échanges ne servent à entraîner personne. Ils restent vos échanges.</p></li>
-      <li><h3>Tout vous appartient</h3><p>Le carnet complet de votre bien vous est remis sur simple demande.</p></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ═══ FAQ ═══ -->
-<section class="bloc bloc--blanc faq" id="faq">
-  <div class="wrap faq-wrap">
-    <h2 class="titre">Les questions qu'on nous pose</h2>
-    <div class="faq-list">
-      <details>
-        <summary>C'est un robot qui décide de qui paie ?</summary>
-        <p>Non. La technologie sert à lire et comprendre les messages, c'est tout. La décision sort de règles écrites noir sur blanc, tirées de la loi&nbsp;: qui paie, qui répare, qui prévient. Les mêmes règles pour tout le monde, et chaque décision cite le texte sur lequel elle s'appuie.</p>
-      </details>
-      <details>
-        <summary>Et si la situation est inhabituelle ?</summary>
-        <p>Un humain prend la main. Situation jamais vue, gros montant, départ d'un locataire ou simple doute&nbsp;: le dossier remonte à une personne, avec tout l'historique du bien sous les yeux. Sa décision est gravée au carnet comme le reste.</p>
-      </details>
-      <details>
-        <summary>Et les artisans, ils viennent d'où ?</summary>
-        <p>De chez vous, d'abord&nbsp;: vos artisans de confiance sont contactés en premier. À défaut, le réseau du programme pilote prend le relais. Rien n'est engagé au-dessus de vos seuils sans votre accord, l'artisan est relancé automatiquement s'il tarde, et la clôture exige une photo.</p>
-      </details>
-      <details>
-        <summary>Faut-il installer une application ?</summary>
-        <p>Rien n'est imposé. Tout peut se faire par WhatsApp, SMS ou email, le numéro suffit. L'espace en ligne est là en plus, pour suivre une intervention ou retrouver l'historique. Les deux chemins alimentent le même carnet.</p>
-      </details>
-      <details>
-        <summary>Comment être sûr que rien n'est trafiqué ?</summary>
-        <p>Le carnet de votre bien fonctionne comme un registre notarial&nbsp;: on ne peut qu'y ajouter des lignes, jamais en modifier ni en effacer. Chaque ligne est verrouillée avec toutes celles qui la précèdent, et toucher à une seule rendrait la falsification immédiatement visible. Vous n'avez pas à nous croire sur parole&nbsp;: ça se vérifie.</p>
-      </details>
-      <details>
-        <summary>Où vont mes données ?</summary>
-        <p>En Europe, de bout en bout. Le système ne lit que le strict nécessaire, et rien ne sert à entraîner quoi que ce soit. Le carnet complet de votre bien vous est remis sur simple demande.</p>
-      </details>
+    <div class="poste" id="poste">
+      <div class="poste-tete">
+        <span class="heure tab" id="jHeure">06:12</span>
+        <p class="compte">Traités par l'IA seule : <b id="jIA">1</b><br>Relus ou tranchés par une personne : <b id="jHumain">0</b></p>
+      </div>
+      <div class="frise" id="frise" role="group" aria-label="Événements de la journée"></div>
+      <div class="graduations" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>
+      <div class="evenement" id="evenement" aria-live="polite">
+        <p class="origine" id="jOrigine"></p>
+        <blockquote id="jMessage"></blockquote>
+        <dl>
+          <dt>Action</dt><dd id="jAction"></dd>
+          <dt>Règle</dt><dd id="jRegle"></dd>
+          <dt>Validation</dt><dd id="jQui"></dd>
+        </dl>
+      </div>
+      <div class="commandes">
+        <button type="button" id="jPrec">Précédent</button>
+        <span class="legende">Scénario illustratif. Les seuils sont fixés par chaque mandat.</span>
+        <button type="button" id="jSuiv">Suivant</button>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ CONTACT ═══ -->
-<section class="final" id="contact">
-  <div class="wrap">
-    <h2 class="titre">Donnez un système à votre bien</h2>
-    <p>Une démonstration suffit pour comprendre. Amenez votre pire dossier, on le traite devant vous.</p>
-    <div class="final-ctas">
-      <a class="btn" href="mailto:contact@insculpe.com?subject=Demande%20de%20d%C3%A9mo%20INSCULPE">Demander une démo</a>
-      <a class="btn btn--clair" href="mailto:contact@insculpe.com?subject=Candidature%20programme%20pilote">Rejoindre le pilote</a>
+<section class="section" id="confier">
+  <div class="cadre-page">
+    <div class="tete centre">
+      <p class="surtitre">Si vous décidez de changer</p>
+      <h2>Vous signez une fois. Nous faisons le reste.</h2>
+    </div>
+    <ol class="temps cartes">
+      <li><h3>Vous envoyez votre relevé</h3><p>Le dernier relevé de gérance et, si vous l'avez, le bail. Rien d'autre. Votre agence actuelle n'est pas prévenue.</p></li>
+      <li><h3>Nous vous répondons par écrit</h3><p>Loyer de marché, révisions manquées, vacance, honoraires : ce que nous ferions autrement, et ce qui est déjà bien fait. Si votre agence travaille bien, nous vous le disons.</p></li>
+      <li><h3>Nous reprenons le dossier</h3><p>Lettre de résiliation dans le respect du préavis de votre mandat, reprise du bail, du dépôt de garantie et des pièces. Votre locataire ne change rien à ses habitudes.</p></li>
+    </ol>
+    <p class="legende centre-texte" style="margin-top:36px">Gérer les loyers d'autrui est un métier réglementé : carte professionnelle mention gestion, garantie financière, compte bancaire dédié aux fonds des propriétaires. Pierlly n'exerce que dans ce cadre. Source : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F32244">service-public.gouv.fr</a>.</p>
+  </div>
+</section>
+
+<section class="contact sombre" id="contact">
+  <div class="cadre-page">
+    <svg class="joint" id="joint" viewBox="0 0 600 560" aria-hidden="true"></svg>
+    <div class="bloc centre-bloc">
+      <p class="surtitre">Contact</p>
+      <h2>La gestion locative, avec la solidité de la pierre.</h2>
+      <p class="chapeau">Envoyez votre dernier relevé de gérance. Une personne vous répond par écrit, sous deux jours ouvrés.</p>
+      <div class="voies">
+        <a href="mailto:contact@pierlly.fr?subject=V%C3%A9rification%20de%20mon%20relev%C3%A9%20de%20g%C3%A9rance"><b>Propriétaires</b><span>Faire vérifier mon relevé</span></a>
+        <a href="agences.html"><b>Agences</b><span>Nous rachetons votre portefeuille</span></a>
+        <a href="investisseurs.html"><b>Investisseurs</b><span>Lire la thèse</span></a>
+      </div>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <a class="wordmark" href="index.html">INSCULPE<b>.</b></a>
-      <div class="foot-links">
-        <a href="pros.html">Professionnels</a>
-        <a href="proprietaires-bailleurs.html">Propriétaires</a>
-        <a href="proprietaire-occupant.html">Ma maison</a>
-        <a href="#conformite">Conformité</a>
-        <a href="#tarifs">Tarifs</a>
-        <a href="mailto:contact@insculpe.com">Contact</a>
-      </div>
-    </div>
-    <p class="foot-legal">© <span id="year">2026</span> INSCULPE, du latin <em>insculpere</em>&nbsp;: graver dans. Hébergé en Union européenne.</p>
+<footer class="pied sombre">
+  <div class="cadre-page">
+    <a class="logo" href="index.html" aria-label="Pierlly"><svg viewBox="0 0 186 234" aria-hidden="true"><rect class="fut" width="40" height="234"/><path class="panse" d="M58 0h44.500a83.500 83.500 0 0 1 0 167H58z"/><path class="creux" d="M58 27h23.500a56.500 56.500 0 0 1 0 113H58z"/></svg>ierlly</a>
+    <p>Pierlly est en phase de lancement. Les chiffres du simulateur sont des hypothèses de travail, et les scénarios présentés sont des illustrations. Les données de marché sont citées avec leur source et leur date.</p>
+    <p>© <span id="an">2026</span> Pierlly</p>
   </div>
 </footer>
 
-<a class="aide" href="https://chat.insculpe.com">Écrire à l'assistant</a>
-
-<script src="assets/home.js"></script>
+<script src="assets/pierlly.js" defer></script>
 </body>
 </html>
